@@ -1,0 +1,85 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  BLOCKED
+}
+
+enum AuthEventType {
+  OTP_REQUESTED
+  OTP_VERIFIED
+  OTP_FAILED
+  OTP_LOCKED
+  LOGIN_SUCCESS
+  REFRESH_ROTATED
+  REFRESH_REUSE_DETECTED
+  LOGOUT
+  LOGOUT_ALL
+  ADMIN_LOGIN_SUCCESS
+  ADMIN_LOGIN_FAILED
+  ADMIN_LOCKED
+  USER_BLOCKED
+}
+
+model User {
+  id              String     @id @default(uuid()) @db.Uuid
+  phone           String?    @unique
+  email           String?    @unique
+  name            String?
+  role            Role       @default(USER)
+  status          UserStatus @default(ACTIVE)
+  passwordHash    String?
+  phoneVerifiedAt DateTime?
+  emailVerifiedAt DateTime?
+  lastLoginAt     DateTime?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  sessions   Session[]
+  authEvents AuthEvent[]
+}
+
+model Session {
+  id                  String    @id @default(uuid()) @db.Uuid
+  userId              String    @db.Uuid
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  familyId            String    @db.Uuid
+  refreshTokenHash    String    @unique
+  expiresAt           DateTime
+  revokedAt           DateTime?
+  replacedBySessionId String?   @db.Uuid
+  userAgent           String?
+  ip                  String?
+  lastUsedAt          DateTime  @default(now())
+  createdAt           DateTime  @default(now())
+
+  @@index([userId])
+  @@index([familyId])
+}
+
+model AuthEvent {
+  id               String        @id @default(uuid()) @db.Uuid
+  type             AuthEventType
+  userId           String?       @db.Uuid
+  user             User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  identifierMasked String?
+  ip               String?
+  userAgent        String?
+  metadata         Json?
+  createdAt        DateTime      @default(now())
+
+  @@index([userId, createdAt])
+  @@index([type, createdAt])
+}

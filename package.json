@@ -7,12 +7,20 @@
     "packages/*"
   ],
   "scripts": {
+    "dev": "concurrently -n web,server -c cyan,green \"npm run dev:web\" \"npm run dev:server\"",
     "dev:web": "npm --workspace=@nocapdeals/web run dev",
+    "dev:server": "npm --workspace=@nocapdeals/server run dev",
     "build:web": "npm --workspace=@nocapdeals/web run build",
-    "lint": "oxlint apps/web/src",
-    "format": "prettier --write \"apps/web/src/**/*.{js,jsx,css}\""
+    "db:migrate": "npm --workspace=@nocapdeals/server run db:migrate",
+    "db:seed": "npm --workspace=@nocapdeals/server run db:seed",
+    "db:studio": "npm --workspace=@nocapdeals/server run db:studio",
+    "test:server": "npm --workspace=@nocapdeals/server run test",
+    "smoke:server": "npm --workspace=@nocapdeals/server run smoke",
+    "lint": "oxlint apps/web/src server/src",
+    "format": "prettier --write \"apps/web/src/**/*.{js,jsx,css}\" \"server/src/**/*.js\""
   },
   "devDependencies": {
+    "concurrently": "10.1.0",
     "playwright": "^1.66.0",
     "prettier": "^3.10.2",
     "sharp": "^0.35.6"
