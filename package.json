@@ -1,0 +1,20 @@
+{
+  "name": "nocapdeals",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "server",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace=@nocapdeals/web run dev",
+    "build:web": "npm --workspace=@nocapdeals/web run build",
+    "lint": "oxlint apps/web/src",
+    "format": "prettier --write \"apps/web/src/**/*.{js,jsx,css}\""
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2",
+    "sharp": "^0.35.6"
+  }
+}
