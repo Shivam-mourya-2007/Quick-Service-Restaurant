@@ -1,0 +1,2 @@
+export const SPLASH_HOLD_MS = 3000
+export const SPLASH_SAFETY_TIMEOUT_MS = 8000

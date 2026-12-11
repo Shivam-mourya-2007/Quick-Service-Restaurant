@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-teal: #18aaaa;
+  --color-green: #8bcc55;
+  --color-yellow: #f7c400;
+  --color-muted: #6e6e6e;
+
+  --font-poppins: 'Poppins', sans-serif;
+  --font-manrope: 'Manrope', sans-serif;
+
+  --background-image-brand-gradient: linear-gradient(
+    89.22deg,
+    #18aaaa 17.9%,
+    #8bcc55 66.4%,
+    #f7c400 99.8%
+  );
+
+  --spacing-content-max: 1200px;
+
+  --animate-splash-fade-in: splashFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes splashFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility bg-desktop-glow {
+  background-color: #f0fbf7;
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(24, 170, 170, 0.16) 0%, transparent 55%),
+    radial-gradient(circle at 88% 12%, rgba(247, 196, 0, 0.14) 0%, transparent 50%),
+    radial-gradient(circle at 85% 88%, rgba(139, 204, 85, 0.14) 0%, transparent 55%);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+    font-family: var(--font-manrope);
+    color: #1a1a1a;
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+}
