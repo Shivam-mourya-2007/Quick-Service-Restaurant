@@ -20,7 +20,6 @@ dist-ssr
 # Design sources & verification screenshots
 apps/web/design-src/
 docs/screens/
-server/src/generated/
 
 # Editor directories and files
 .vscode/*

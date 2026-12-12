@@ -13,13 +13,14 @@ nocapdeals/
 │        ├─ app/            # App entry, React Router setup, NotFound page
 │        ├─ assets/         # Optimized WebP & SVG assets
 │        ├─ components/     # Shared layout (AppShell) and UI primitives
-│        ├─ features/       # Feature-scoped screens (onboarding, auth)
-│        ├─ hooks/          # Custom hooks (useSplashReady)
-│        ├─ lib/            # App constants
+│        ├─ features/       # Feature-scoped screens (onboarding, auth, home, admin)
+│        ├─ hooks/          # Custom hooks (useSplashReady, useAuth)
+│        ├─ lib/            # App constants & Supabase client
 │        └─ styles/         # Tailwind v4 theme tokens & base styles
-├─ docs/                    # Architecture & design docs
-├─ scripts/                 # One-off utility scripts (image optimization)
-├─ .env.example             # Example environment variables
+├─ supabase/
+│  └─ migrations/           # PostgreSQL schema & RLS migrations
+├─ docs/                    # Design docs
+├─ scripts/                 # Utility scripts (image optimization, screenshots)
 └─ package.json             # npm workspaces root
 ```
 
@@ -35,6 +36,14 @@ nocapdeals/
 npm install
 ```
 
+### Configure Environment
+
+Copy `apps/web/.env.example` to `apps/web/.env` and fill in your Supabase URL and publishable key:
+
+```bash
+cp apps/web/.env.example apps/web/.env
+```
+
 ### Run Development Server
 
 ```bash
@@ -47,5 +56,3 @@ npm run dev:web
 npm run lint
 npm run build:web
 ```
-# Quick-Service-Restaurant
-# Quick-Service-Restaurant
