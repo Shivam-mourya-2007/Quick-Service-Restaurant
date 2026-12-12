@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
+import { hasCompletedOnboarding } from '@/lib/onboardingStorage'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from './AuthContext'
 
@@ -27,7 +28,10 @@ function LoginScreen() {
   }, [cooldown])
 
   if (!authLoading && session) {
-    const redirectTo = location.state?.from?.pathname || '/home'
+    const onboardingDone = hasCompletedOnboarding(session.user?.id)
+    const redirectTo = onboardingDone
+      ? location.state?.from?.pathname || '/home'
+      : '/onboarding/cards'
     return <Navigate to={redirectTo} replace />
   }
 

@@ -23,6 +23,41 @@ const TARGETS = [
     output: 'apps/web/src/assets/onboarding/hero.webp',
     webpOptions: { quality: 92, effort: 6 },
   },
+  {
+    input: 'apps/web/design-src/cards/bg.png',
+    output: 'apps/web/src/assets/cards/bg.webp',
+    webpOptions: { quality: 97, effort: 6, smartSubsample: true },
+  },
+  {
+    input: 'apps/web/design-src/cards/hdfc.png',
+    output: 'apps/web/src/assets/cards/hdfc.webp',
+    webpOptions: { quality: 92, effort: 6 },
+  },
+  {
+    input: 'apps/web/design-src/cards/icici.png',
+    output: 'apps/web/src/assets/cards/icici.webp',
+    webpOptions: { quality: 92, effort: 6 },
+  },
+  {
+    input: 'apps/web/design-src/cards/axis.png',
+    output: 'apps/web/src/assets/cards/axis.webp',
+    webpOptions: { quality: 92, effort: 6 },
+  },
+  {
+    input: 'apps/web/design-src/cards/sbi.png',
+    output: 'apps/web/src/assets/cards/sbi.webp',
+    webpOptions: { quality: 92, effort: 6 },
+  },
+  {
+    input: 'apps/web/design-src/cards/kotak.png',
+    output: 'apps/web/src/assets/cards/kotak.webp',
+    webpOptions: { quality: 92, effort: 6 },
+  },
+  {
+    input: 'apps/web/design-src/cards/amex.png',
+    output: 'apps/web/src/assets/cards/amex.webp',
+    webpOptions: { quality: 92, effort: 6 },
+  },
 ]
 
 async function run() {
