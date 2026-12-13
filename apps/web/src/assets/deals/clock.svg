@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="54" height="57.1457" viewBox="0 0 54 57.1457" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="click arrow" filter="url(#filter0_d_0_375)">
+<g id="Ellipse 38">
+<ellipse cx="27" cy="25.5728" rx="22" ry="23.5728" fill="#D0FCF1"/>
+<mask id="stroke0_0_375" fill="white">
+<path d="M49 25.5728C49 38.5918 39.1503 49.1457 27 49.1457C14.8497 49.1457 5 38.5918 5 25.5728C5 12.5539 14.8497 2 27 2C39.1503 2 49 12.5539 49 25.5728Z"/>
+</mask>
+<ellipse cx="27" cy="25.5728" rx="22" ry="23.5728" stroke-width="2" stroke="white" mask="url(#stroke0_0_375)"/>
+</g>
+<path id="Vector" d="M27.3967 32.1235C27.3086 32.2212 27.2032 32.2991 27.0867 32.3528C26.9703 32.4064 26.845 32.4346 26.7182 32.4358C26.5914 32.437 26.4657 32.4111 26.3483 32.3596C26.231 32.3082 26.1244 32.2322 26.0347 32.1362C25.9451 32.0401 25.8742 31.9259 25.8262 31.8002C25.7782 31.6744 25.754 31.5397 25.7551 31.4039C25.7562 31.268 25.7826 31.1338 25.8326 31.009C25.8826 30.8842 25.9554 30.7713 26.0466 30.6769L30.1456 26.2849H20.9928C20.7396 26.2849 20.4967 26.1771 20.3176 25.9853C20.1386 25.7934 20.038 25.5332 20.038 25.2619C20.038 24.9905 20.1386 24.7303 20.3176 24.5385C20.4967 24.3466 20.7396 24.2388 20.9928 24.2388H30.1456L26.0466 19.8469C25.8726 19.6539 25.7764 19.3955 25.7786 19.1272C25.7808 18.859 25.8812 18.6024 26.0582 18.4127C26.2352 18.223 26.4747 18.1154 26.7251 18.1131C26.9754 18.1108 27.2166 18.2139 27.3967 18.4003L33.1255 24.5386C33.3045 24.7304 33.4051 24.9906 33.4051 25.2619C33.4051 25.5332 33.3045 25.7933 33.1255 25.9852L27.3967 32.1235Z" fill="black"/>
+</g>
+<defs>
+<filter id="filter0_d_0_375" x="0" y="0" width="54" height="57.1457" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="3"/>
+<feGaussianBlur stdDeviation="2.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_375"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_375" result="shape"/>
+</filter>
+</defs>
+</svg>
