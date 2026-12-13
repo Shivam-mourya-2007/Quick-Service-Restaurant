@@ -14,7 +14,7 @@ function preloadAndDecode(src) {
   })
 }
 
-export function useSplashReady(imageSources, onComplete) {
+export function useSplashReady(imageSources, onComplete, canComplete = true) {
   const [imagesReady, setImagesReady] = useState(false)
   const [animationDone, setAnimationDone] = useState(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false
@@ -50,13 +50,13 @@ export function useSplashReady(imageSources, onComplete) {
     }
   }, [imageSources])
 
-  // Wait SPLASH_HOLD_MS after both images are decoded and fade-in animation finishes
+  // Wait SPLASH_HOLD_MS after images are decoded, fade-in animation finishes, and canComplete is true
   useEffect(() => {
-    if (!imagesReady || !animationDone) return undefined
+    if (!imagesReady || !animationDone || !canComplete) return undefined
 
     const holdTimer = setTimeout(triggerNavigation, SPLASH_HOLD_MS)
     return () => clearTimeout(holdTimer)
-  }, [imagesReady, animationDone, triggerNavigation])
+  }, [imagesReady, animationDone, canComplete, triggerNavigation])
 
   // Safety net so the user is never stuck if images or animation fail
   useEffect(() => {

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import bgImg from '@/assets/cards/bg.webp'
 import lockSvg from '@/assets/cards/lock.svg'
@@ -16,6 +16,14 @@ function LocationScreen() {
   const { user } = useAuth()
   const [requesting, setRequesting] = useState(false)
   const [fallbackMessage, setFallbackMessage] = useState('')
+  const isActiveRef = useRef(true)
+
+  useEffect(() => {
+    isActiveRef.current = true
+    return () => {
+      isActiveRef.current = false
+    }
+  }, [])
 
   function completeAndGoHome() {
     setOnboardingCompleted(user?.id)
@@ -35,6 +43,7 @@ function LocationScreen() {
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
+        if (!isActiveRef.current) return
         saveUserLocation(user?.id, {
           latitude: position.coords.latitude,
           longitude: position.coords.longitude,
@@ -43,6 +52,7 @@ function LocationScreen() {
         completeAndGoHome()
       },
       (error) => {
+        if (!isActiveRef.current) return
         setRequesting(false)
         if (error.code === error.PERMISSION_DENIED) {
           setFallbackMessage('Location permission was denied. You can still continue without it.')

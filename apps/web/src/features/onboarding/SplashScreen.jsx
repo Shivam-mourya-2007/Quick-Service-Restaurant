@@ -11,7 +11,7 @@ const SPLASH_IMAGES = [backgroundImg, logoImg, logoShadowSvg]
 
 function SplashScreen() {
   const navigate = useNavigate()
-  const { session } = useAuth()
+  const { session, loading } = useAuth()
 
   const handleComplete = useCallback(() => {
     if (session?.user?.id) {
@@ -22,7 +22,7 @@ function SplashScreen() {
     navigate('/onboarding', { replace: true })
   }, [navigate, session])
 
-  const { handleAnimationEnd } = useSplashReady(SPLASH_IMAGES, handleComplete)
+  const { handleAnimationEnd } = useSplashReady(SPLASH_IMAGES, handleComplete, !loading)
 
   return (
     <section

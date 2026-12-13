@@ -8,7 +8,7 @@ import GradientActionButton from '@/components/ui/GradientActionButton'
 import OnboardingHeader from '@/components/ui/OnboardingHeader'
 import Stepper from '@/components/ui/Stepper'
 import { useAuth } from '@/features/auth/AuthContext'
-import { saveSelectedBanks } from '@/lib/onboardingStorage'
+import { getSelectedBanks, saveSelectedBanks } from '@/lib/onboardingStorage'
 import { BANKS } from './banks'
 
 const ONBOARDING_STEPS = ['1. Preferences', "2. You're all set!"]
@@ -16,7 +16,7 @@ const ONBOARDING_STEPS = ['1. Preferences', "2. You're all set!"]
 function LinkCardsScreen() {
   const navigate = useNavigate()
   const { user } = useAuth()
-  const [selectedIds, setSelectedIds] = useState(() => new Set())
+  const [selectedIds, setSelectedIds] = useState(() => new Set(getSelectedBanks(user?.id)))
 
   function toggleBank(bankId) {
     setSelectedIds((prev) => {

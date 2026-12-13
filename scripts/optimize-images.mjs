@@ -16,12 +16,12 @@ const TARGETS = [
   {
     input: 'apps/web/design-src/splash-logo.png',
     output: 'apps/web/src/assets/splash/logo.webp',
-    webpOptions: { quality: 92, effort: 6 },
+    webpOptions: { quality: 82, effort: 6 },
   },
   {
     input: 'apps/web/design-src/onboarding-hero.png',
     output: 'apps/web/src/assets/onboarding/hero.webp',
-    webpOptions: { quality: 92, effort: 6 },
+    webpOptions: { quality: 82, effort: 6 },
   },
   {
     input: 'apps/web/design-src/cards/bg.png',

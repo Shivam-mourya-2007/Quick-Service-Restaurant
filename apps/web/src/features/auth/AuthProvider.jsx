@@ -20,33 +20,46 @@ export function AuthProvider({ children }) {
   const [profile, setProfile] = useState(null)
   const [loading, setLoading] = useState(true)
   const requestIdRef = useRef(0)
+  const userIdRef = useRef(null)
+  const profileLoadedRef = useRef(false)
 
   useEffect(() => {
     let active = true
 
     async function syncSessionAndProfile(nextSession) {
-      const requestId = ++requestIdRef.current
       if (!active) return
 
       setSession(nextSession)
 
-      if (!nextSession?.user?.id) {
+      const nextUserId = nextSession?.user?.id ?? null
+      if (!nextUserId) {
+        userIdRef.current = null
+        profileLoadedRef.current = false
+        requestIdRef.current += 1
         setProfile(null)
         setLoading(false)
         return
       }
 
-      setLoading(true)
-      const prof = await fetchProfileRow(nextSession.user.id)
+      if (nextUserId === userIdRef.current && profileLoadedRef.current) {
+        return
+      }
+
+      const requestId = ++requestIdRef.current
+      if (nextUserId !== userIdRef.current) {
+        setLoading(true)
+        setProfile(null)
+        profileLoadedRef.current = false
+      }
+      userIdRef.current = nextUserId
+
+      const prof = await fetchProfileRow(nextUserId)
       if (!active || requestId !== requestIdRef.current) return
 
       setProfile(prof)
+      profileLoadedRef.current = Boolean(prof)
       setLoading(false)
     }
-
-    supabase.auth.getSession().then(({ data: { session: initialSession } }) => {
-      syncSessionAndProfile(initialSession)
-    })
 
     const {
       data: { subscription },
@@ -62,6 +75,8 @@ export function AuthProvider({ children }) {
 
   const signOut = useCallback(async () => {
     requestIdRef.current += 1
+    userIdRef.current = null
+    profileLoadedRef.current = false
     await supabase.auth.signOut()
     setSession(null)
     setProfile(null)

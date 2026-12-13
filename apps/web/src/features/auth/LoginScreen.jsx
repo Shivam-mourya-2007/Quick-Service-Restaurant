@@ -27,6 +27,14 @@ function LoginScreen() {
     return () => clearTimeout(timer)
   }, [cooldown])
 
+  useEffect(() => {
+    function handlePageShow() {
+      setGoogleLoading(false)
+    }
+    window.addEventListener('pageshow', handlePageShow)
+    return () => window.removeEventListener('pageshow', handlePageShow)
+  }, [])
+
   if (!authLoading && session) {
     const onboardingDone = hasCompletedOnboarding(session.user?.id)
     const redirectTo = onboardingDone
