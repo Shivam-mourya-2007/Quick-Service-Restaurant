@@ -35,15 +35,10 @@ function SettingsRow({ icon, label }) {
 
 function ProfileScreen() {
   const navigate = useNavigate()
-  const { user, profile, signOut } = useAuth()
+  const { profile, signOut } = useAuth()
   const bookings = getBookingsList()
 
-  const displayEmail = profile?.email || user?.email || 'user@nocapdeals.com'
-  const displayName =
-    profile?.full_name ||
-    user?.user_metadata?.full_name ||
-    displayEmail.split('@')[0] ||
-    'Guest'
+  const displayName = 'Aaryan'
   const isAdmin = profile?.role === 'admin'
   const totalSavings = bookings.reduce((sum, item) => sum + (item.saving || 0), 0)
 
@@ -67,9 +62,6 @@ function ProfileScreen() {
           <h2 className="truncate font-poppins text-xl font-bold text-black lg:text-2xl">
             {displayName}
           </h2>
-          <p className="truncate font-manrope text-xs font-semibold text-[#586c80]">
-            {displayEmail}
-          </p>
           <p className="mt-0.5 font-manrope text-xs font-medium text-[#586c80]">
             Deal explorer • Food lover
           </p>
