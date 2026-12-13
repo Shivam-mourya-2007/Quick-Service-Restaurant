@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { clearBookingStorage } from '@/lib/bookingStorage'
 import { supabase } from '@/lib/supabase'
 import { AuthContext } from './AuthContext'
 
@@ -63,7 +64,10 @@ export function AuthProvider({ children }) {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (event === 'SIGNED_OUT') {
+        clearBookingStorage()
+      }
       syncSessionAndProfile(nextSession)
     })
 
@@ -77,6 +81,7 @@ export function AuthProvider({ children }) {
     requestIdRef.current += 1
     userIdRef.current = null
     profileLoadedRef.current = false
+    clearBookingStorage()
     await supabase.auth.signOut()
     setSession(null)
     setProfile(null)

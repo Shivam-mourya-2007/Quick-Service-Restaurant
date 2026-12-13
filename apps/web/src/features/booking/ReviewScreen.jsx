@@ -11,8 +11,10 @@ import backSvg from '@/assets/place/back.svg'
 import { DesktopTopNav, FOCUS_RING_DARK, FOCUS_RING_LIGHT } from '@/components/layout/MainNav'
 import { getBestPlatform, getRestaurantById } from '@/data/demo'
 import {
+  clearBookingDraft,
   getBookingDraft,
   getNextFiveDays,
+  isTimeSlotPassed,
   saveConfirmedBooking,
 } from '@/lib/bookingStorage'
 
@@ -61,10 +63,19 @@ function ReviewScreen() {
     return <Navigate to="/deals" replace />
   }
 
+  if (isTimeSlotPassed(selectedDay.iso, draft.time)) {
+    return <Navigate to={`/place/${restaurant.id}/book`} replace />
+  }
+
   const isBestDeal = bestPlatform?.id === platform.id
 
   function handleProceedToPayment() {
     if (!termsAccepted) return
+
+    if (isTimeSlotPassed(selectedDay.iso, draft.time)) {
+      navigate(`/place/${restaurant.id}/book`, { replace: true })
+      return
+    }
 
     saveConfirmedBooking({
       id: `bk-${Date.now()}`,
@@ -82,8 +93,9 @@ function ReviewScreen() {
       saving: platform.saving,
       status: 'Confirmed',
     })
+    clearBookingDraft()
 
-    navigate('/booking/confirmed')
+    navigate('/booking/confirmed', { replace: true })
   }
 
   const bookingSummary = (

@@ -11,7 +11,14 @@ import locationPinSvg from '@/assets/home/location-pin.svg'
 import backSvg from '@/assets/place/back.svg'
 import { DesktopTopNav, FOCUS_RING_DARK, FOCUS_RING_LIGHT } from '@/components/layout/MainNav'
 import { getRestaurantById, TIME_SLOTS } from '@/data/demo'
-import { getBookingDraft, getNextFiveDays, saveBookingDraft } from '@/lib/bookingStorage'
+import {
+  getAvailableTimeSlots,
+  getBookingDraft,
+  getNextFiveDays,
+  isDateAvailable,
+  isTimeSlotPassed,
+  saveBookingDraft,
+} from '@/lib/bookingStorage'
 
 function BookScreen() {
   const { id } = useParams()
@@ -28,12 +35,30 @@ function BookScreen() {
     return g >= 1 && g <= 20 ? g : 2
   })
   const [selectedDateIso, setSelectedDateIso] = useState(() => {
-    const match = days.find((d) => d.iso === draft?.dateIso)
-    return match ? match.iso : days[0].iso
+    const draftDate = days.find((d) => d.iso === draft?.dateIso && isDateAvailable(d.iso, TIME_SLOTS))
+    if (draftDate) return draftDate.iso
+    const firstAvailable = days.find((d) => isDateAvailable(d.iso, TIME_SLOTS))
+    return firstAvailable ? firstAvailable.iso : days[0].iso
   })
-  const [selectedTime, setSelectedTime] = useState(() =>
-    TIME_SLOTS.includes(draft?.time) ? draft.time : TIME_SLOTS[0],
-  )
+  const [selectedTime, setSelectedTime] = useState(() => {
+    const initialDate =
+      days.find((d) => d.iso === draft?.dateIso && isDateAvailable(d.iso, TIME_SLOTS))?.iso ||
+      days.find((d) => isDateAvailable(d.iso, TIME_SLOTS))?.iso ||
+      days[0].iso
+    const available = getAvailableTimeSlots(initialDate, TIME_SLOTS)
+    if (draft?.time && available.includes(draft.time)) {
+      return draft.time
+    }
+    return available[0] || TIME_SLOTS[0]
+  })
+
+  function handleSelectDate(dateIso) {
+    setSelectedDateIso(dateIso)
+    const available = getAvailableTimeSlots(dateIso, TIME_SLOTS)
+    if (!available.includes(selectedTime)) {
+      setSelectedTime(available[0] || TIME_SLOTS[0])
+    }
+  }
 
   useEffect(() => {
     if (!restaurant || !selectedPlatform) return
@@ -218,13 +243,15 @@ function BookScreen() {
               <div className="mt-4 grid grid-cols-5 gap-2">
                 {days.map((day) => {
                   const isSelected = day.iso === selectedDateIso
+                  const dateAvailable = isDateAvailable(day.iso, TIME_SLOTS)
                   return (
                     <button
                       key={day.iso}
                       type="button"
+                      disabled={!dateAvailable}
                       aria-pressed={isSelected}
-                      onClick={() => setSelectedDateIso(day.iso)}
-                      className={`flex flex-col items-center justify-center rounded-2xl border py-2.5 text-center transition ${
+                      onClick={() => handleSelectDate(day.iso)}
+                      className={`flex flex-col items-center justify-center rounded-2xl border py-2.5 text-center transition disabled:cursor-not-allowed disabled:opacity-40 ${
                         isSelected
                           ? 'border-teal bg-[#059482] text-white shadow-[0_4px_12px_rgba(5,148,130,0.3)]'
                           : 'border-black/8 bg-white text-black hover:border-teal/50'
@@ -279,14 +306,16 @@ function BookScreen() {
 
               <div className="mt-4 grid grid-cols-3 gap-2.5">
                 {TIME_SLOTS.map((slot) => {
-                  const isSelected = slot === selectedTime
+                  const isPassed = isTimeSlotPassed(selectedDateIso, slot)
+                  const isSelected = !isPassed && slot === selectedTime
                   return (
                     <button
                       key={slot}
                       type="button"
+                      disabled={isPassed}
                       aria-pressed={isSelected}
                       onClick={() => setSelectedTime(slot)}
-                      className={`flex items-center justify-center gap-1.5 rounded-xl border py-2.5 font-poppins text-xs font-semibold transition sm:text-sm ${
+                      className={`flex items-center justify-center gap-1.5 rounded-xl border py-2.5 font-poppins text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm ${
                         isSelected
                           ? 'border-teal bg-[#059482] text-white shadow-[0_4px_12px_rgba(5,148,130,0.28)]'
                           : 'border-black/8 bg-white text-black hover:border-teal/50'
