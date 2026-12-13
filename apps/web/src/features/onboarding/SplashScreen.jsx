@@ -3,16 +3,24 @@ import { useNavigate } from 'react-router-dom'
 import backgroundImg from '@/assets/splash/background.webp'
 import logoShadowSvg from '@/assets/splash/logo-shadow.svg'
 import logoImg from '@/assets/splash/logo.webp'
+import { useAuth } from '@/features/auth/AuthContext'
 import { useSplashReady } from '@/hooks/useSplashReady'
+import { hasCompletedOnboarding } from '@/lib/onboardingStorage'
 
 const SPLASH_IMAGES = [backgroundImg, logoImg, logoShadowSvg]
 
 function SplashScreen() {
   const navigate = useNavigate()
+  const { session } = useAuth()
 
   const handleComplete = useCallback(() => {
+    if (session?.user?.id) {
+      const target = hasCompletedOnboarding(session.user.id) ? '/home' : '/onboarding/cards'
+      navigate(target, { replace: true })
+      return
+    }
     navigate('/onboarding', { replace: true })
-  }, [navigate])
+  }, [navigate, session])
 
   const { handleAnimationEnd } = useSplashReady(SPLASH_IMAGES, handleComplete)
 

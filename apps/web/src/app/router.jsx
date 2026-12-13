@@ -7,7 +7,7 @@ import LoginScreen from '@/features/auth/LoginScreen'
 import ProtectedRoute from '@/features/auth/ProtectedRoute'
 import HomeScreen from '@/features/home/HomeScreen'
 import LinkCardsScreen from '@/features/onboarding/LinkCardsScreen'
-import LocationPlaceholderScreen from '@/features/onboarding/LocationPlaceholderScreen'
+import LocationScreen from '@/features/onboarding/LocationScreen'
 import OnboardingScreen from '@/features/onboarding/OnboardingScreen'
 import SplashScreen from '@/features/onboarding/SplashScreen'
 
@@ -59,7 +59,7 @@ export const router = createBrowserRouter([
         path: '/onboarding/location',
         element: (
           <AppShell>
-            <LocationPlaceholderScreen />
+            <LocationScreen />
           </AppShell>
         ),
       },

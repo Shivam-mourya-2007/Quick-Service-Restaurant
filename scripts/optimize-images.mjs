@@ -58,6 +58,11 @@ const TARGETS = [
     output: 'apps/web/src/assets/cards/amex.webp',
     webpOptions: { quality: 92, effort: 6 },
   },
+  {
+    input: 'apps/web/design-src/location/map-hero.png',
+    output: 'apps/web/src/assets/location/map-hero.webp',
+    webpOptions: { quality: 92, effort: 6 },
+  },
 ]
 
 async function run() {

@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import backArrowSvg from '@/assets/cards/back-arrow.svg'
 import bgImg from '@/assets/cards/bg.webp'
 import lockSvg from '@/assets/cards/lock.svg'
-import nextArrowSvg from '@/assets/cards/next-arrow.svg'
-import skipArrowSvg from '@/assets/cards/skip-arrow.svg'
 import titleSparklesSvg from '@/assets/cards/title-sparkles.svg'
 import BankCardRow from '@/components/ui/BankCardRow'
+import GradientActionButton from '@/components/ui/GradientActionButton'
+import OnboardingHeader from '@/components/ui/OnboardingHeader'
 import Stepper from '@/components/ui/Stepper'
 import { useAuth } from '@/features/auth/AuthContext'
 import { saveSelectedBanks } from '@/lib/onboardingStorage'
@@ -52,39 +51,11 @@ function LinkCardsScreen() {
       />
 
       <div className="relative z-10 flex min-h-dvh w-full max-w-[440px] flex-1 flex-col items-center px-[26px] pt-[clamp(20px,4.5vh,42px)] pb-[clamp(20px,3.5vh,36px)]">
-        <header className="flex w-full items-center justify-between">
-          <button
-            type="button"
-            onClick={() => navigate('/home')}
-            aria-label="Back to home"
-            className="flex size-[50px] items-center justify-center rounded-full transition hover:brightness-95 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18aaaa]"
-          >
-            <img
-              src={backArrowSvg}
-              alt=""
-              width={50}
-              height={50}
-              aria-hidden="true"
-              className="size-[50px] -scale-y-100 rotate-180"
-            />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => navigate('/onboarding/location')}
-            className="flex items-center gap-[4px] py-2 pl-2 font-poppins text-[16px] font-medium text-black transition hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18aaaa]"
-          >
-            <span>Skip</span>
-            <img
-              src={skipArrowSvg}
-              alt=""
-              width={9}
-              height={9}
-              aria-hidden="true"
-              className="size-[9px]"
-            />
-          </button>
-        </header>
+        <OnboardingHeader
+          onBack={() => navigate('/home')}
+          onSkip={() => navigate('/onboarding/location')}
+          backLabel="Back to home"
+        />
 
         <div className="mt-5 w-full">
           <Stepper steps={ONBOARDING_STEPS} currentStep={1} />
@@ -138,23 +109,7 @@ function LinkCardsScreen() {
         </div>
 
         <div className="mt-auto w-full pt-5">
-          <button
-            type="button"
-            onClick={handleNext}
-            className="mx-auto flex h-[55px] w-full max-w-[365px] items-center justify-center gap-3 rounded-full border-[0.5px] border-white bg-linear-to-r from-[#0ecfc0] via-[#8bcc55] to-[#f7c400] shadow-[0_4px_19px_rgba(0,0,0,0.22),inset_0_6px_9px_rgba(255,255,255,0.43)] transition duration-150 hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18aaaa] focus-visible:ring-offset-2"
-          >
-            <span className="font-poppins text-[24px] leading-none font-bold tracking-[-0.48px] text-white">
-              Next
-            </span>
-            <img
-              src={nextArrowSvg}
-              alt=""
-              width={18}
-              height={14}
-              aria-hidden="true"
-              className="h-[14px] w-[18px] shrink-0"
-            />
-          </button>
+          <GradientActionButton label="Next" onClick={handleNext} className="max-w-[365px]" />
         </div>
       </div>
     </section>
