@@ -31,3 +31,4 @@ docs/screens/
 *.njsproj
 *.sln
 *.sw?
+.vercel
